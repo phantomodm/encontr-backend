@@ -29,5 +29,17 @@ export const config = {
     notificationUrl: process.env.MP_NOTIFICATION_URL ?? '',
     /** Base URL of the frontend — used to build back_urls. */
     frontendUrl: process.env.FRONTEND_URL ?? 'http://localhost:4200'
+  },
+  // AssemblyAI — server-side speech transcription. Key never sent to the client.
+  assemblyAI: {
+    apiKey: process.env.ASSEMBLYAI_API_KEY ?? ''
+  },
+  // Cloud Run scoring worker + Cloud Tasks queue.
+  scoringWorker: {
+    url: process.env.SCORING_WORKER_URL ?? 'http://localhost:8080',
+    gcpProject: process.env.GCP_PROJECT ?? '',
+    queue: process.env.SCORING_QUEUE ?? 'profile-scoring',
+    queueLocation: process.env.QUEUE_LOCATION ?? 'southamerica-east1',
+    serviceAccount: process.env.WORKER_SERVICE_ACCOUNT ?? ''
   }
 };

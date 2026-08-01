@@ -17,6 +17,7 @@ import { slidesRouter } from './slides';
 import { subscriptionRouter, subscriptionWebhookHandler } from './subscriptions';
 import { profileBoostRouter } from './profile-boost';
 import { supportRouter } from './support';
+import { audioAnalysisRouter } from './audio-analysis';
 
 const app = express();
 app.use(cors({ origin: config.clientOrigin }));
@@ -36,6 +37,7 @@ app.use('/slides', slidesRouter);
 app.use('/subscriptions', subscriptionRouter);
 app.use('/profile', profileBoostRouter);
 app.use('/support', supportRouter);
+app.use('/audio', audioAnalysisRouter);
 
 const server = http.createServer(app);
 const io = new Server(server, {
